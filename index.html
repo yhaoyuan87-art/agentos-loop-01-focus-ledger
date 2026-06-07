@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Focus Ledger</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell" aria-labelledby="page-title">
+      <header class="workbench-header">
+        <div>
+          <p class="eyebrow">Loop 01 review</p>
+          <h1 id="page-title">Focus Ledger</h1>
+          <p class="lede">A compact review surface for completed deep-work sessions.</p>
+        </div>
+        <section class="reset-region" aria-label="Reset controls">
+          <button class="reset-button" type="button" id="resetButton">Reset ledger</button>
+        </section>
+      </header>
+
+      <section class="summary-region" aria-labelledby="summary-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Today</p>
+            <h2 id="summary-title">Summary</h2>
+          </div>
+          <p class="summary-date" id="summaryDate"></p>
+        </div>
+        <div class="summary-grid" id="summaryCards" aria-live="polite"></div>
+      </section>
+
+      <section class="filters-region" aria-labelledby="filters-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Scope</p>
+            <h2 id="filters-title">Filters</h2>
+          </div>
+          <p class="result-count" id="resultCount" role="status" aria-live="polite"></p>
+        </div>
+
+        <form class="filter-grid" id="filterForm">
+          <label>
+            <span>Project</span>
+            <select id="projectFilter" name="project"></select>
+          </label>
+          <label>
+            <span>Date</span>
+            <select id="dateFilter" name="date"></select>
+          </label>
+          <label>
+            <span>Duration</span>
+            <select id="durationFilter" name="duration"></select>
+          </label>
+          <label>
+            <span>Distraction</span>
+            <select id="distractionFilter" name="distraction"></select>
+          </label>
+          <label class="search-field">
+            <span>Search notes</span>
+            <input id="searchFilter" name="search" type="search" placeholder="scope, fatigue, review..." autocomplete="off" aria-describedby="resultCount">
+          </label>
+        </form>
+      </section>
+
+      <div class="ledger-layout">
+        <section class="sessions-region" aria-labelledby="sessions-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Entries</p>
+              <h2 id="sessions-title">Session list</h2>
+            </div>
+          </div>
+          <div class="session-list" id="sessionList" aria-live="polite" aria-describedby="resultCount"></div>
+          <section class="empty-state" id="emptyState" aria-labelledby="empty-title" hidden>
+            <p class="empty-title" id="empty-title">No sessions match this review lens.</p>
+            <p>Try a broader project, clear the note search, or reset the ledger to inspect the full day again.</p>
+            <button class="secondary-button" type="button" id="emptyResetButton">Reset filters</button>
+          </section>
+        </section>
+
+        <aside class="detail-region" aria-labelledby="detail-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Evidence</p>
+              <h2 id="detail-title">Detail panel</h2>
+            </div>
+          </div>
+          <div id="detailPanel" class="detail-panel" role="region" aria-labelledby="detail-title" aria-live="polite"></div>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,22 @@
+# PRD
+
+## Problem
+Deep-work reviews are often scattered across memory, calendars, task apps, and vague productivity dashboards. AgentOS Loop 01 Focus Ledger gives a user a static, compact workbench for reviewing completed focus sessions after work is done. The product is not for timing sessions, assigning tasks, or motivating users with streaks. It is for inspecting focus behavior, distraction patterns, and session notes quickly enough that the user can adjust tomorrow's work plan with concrete evidence.
+
+## Target Users
+The primary user is an individual knowledge worker, maker, student, founder, or operator who practices deliberate deep work and wants a lightweight review surface after sessions. They care about which projects received attention, how long sessions lasted, what interrupted them, and what notes reveal about focus quality. They are comfortable reviewing a static local web app and do not need accounts, collaboration, sync, export, or analytics in the first version.
+
+## Goals
+Deliver a static HTML, CSS, and JavaScript ledger with curated seed focus-session data. The user can review today's summary, browse default sessions, filter by project, session date, duration band, and distraction reason, search session notes, open a selected session detail panel, see meaningful empty states, and reset all filters. The interface must feel like a professional productivity workbench: compact, operational, readable, and calm. It must be responsive on mobile, navigable by keyboard, and include visible focus styling. README must document review evidence for the primary workflow, responsive layout, keyboard behavior, empty state, and reset behavior.
+
+## Non-goals
+Version 1 will not include login, backend services, cloud sync, database storage, persistence across refreshes, export, imports, timers, calendar integration, charts libraries, streaks, gamification, collaboration, notifications, or advanced analytics. The app must not become a marketing landing page or backend-ready shell. Future backend, persistence, export, and advanced analytics may appear in backlog only.
+
+## User Stories
+As a deep-work practitioner, I want to see today's total sessions, total minutes, top project, and leading distraction reason so I can understand the day at a glance. As a reviewer, I want to filter sessions by project, date, duration, and distraction reason so I can isolate patterns without reading every entry. As a user searching for behavioral evidence, I want to search session notes so I can find relevant reflections and interruptions. As a keyboard user, I want all filters, reset controls, session rows/cards, and detail controls to be reachable and visibly focused. As a mobile user, I want the ledger to remain readable and the detail panel to remain usable without horizontal scrolling.
+
+## Acceptance Criteria
+The app opens from static files without a build step, server, login, or network dependency. Seed data includes enough realistic sessions to exercise every project, date, duration, distraction reason, search result, empty state, and selected-session state. Today's summary is derived from seed sessions for the configured current/today date rather than being arbitrary display text. Filtering and search can be combined, and the visible count updates deterministically. Reset clears project, date, duration, distraction, search query, selected detail if appropriate, and restores the default list. Empty results show a meaningful message and an obvious reset action. Session detail shows project, date, duration, distraction reason, focus quality notes, and useful context from the selected seed item. README contains concrete manual review evidence with browser/viewport notes.
+
+## Open Assumptions
+The first release can use curated static dates and may define a fixed seed-data today value so review evidence is deterministic. The distraction taxonomy should be small and consistent, such as messages, context switching, unclear scope, meeting spillover, fatigue, and environment. Duration filtering should use clear bands that map to seed data, such as under 45 minutes, 45 to 90 minutes, and over 90 minutes. Mobile detail behavior may be implemented as an inline expanded panel, drawer-like region, or stacked detail section as long as it remains accessible and does not hide primary controls.
